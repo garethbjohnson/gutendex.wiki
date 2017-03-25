@@ -1,13 +1,11 @@
-1. Install Prerequisites
-========================
+# 1. Install Prerequisites
 
 To install Gutendex, you must first install the following:
 * Python 3.5
 * Postgres 9.5
 
 
-2. Make the Database
-====================
+# 2. Make the Database
 
 Make the Gutendex database using the following command as the necessary user for Postgres
 (typically, this is `postgres`):
@@ -46,8 +44,7 @@ respectively.)
 Exit Postgres by pressing `ctrl+d` on your keyboard.
 
 
-3. Install Python Packages
-==========================
+# 3. Install Python Packages
 
 Python packages required by Gutendex are listed with their version numbers in `requirements.txt`.
 
@@ -67,8 +64,7 @@ environment, and activates that environment. Later, when you are done working wi
 enter the `deactivate` command to exit the virtual environment.
 
 
-4. Make Environment Variables
-=============================
+# 4. Make Environment Variables
 
 A number of environment variables are used by Gutendex, and they are listed in
 `gutendex/.env.template`.
@@ -168,8 +164,7 @@ This is the path to a server directory where website assets, such as CSS styles 
 stored.
 
 
-5. Migrate the Database
-=======================
+# 5. Migrate the Database
 
 Next, set up the database for storing the catalog data. Run this in the virtual environment
 mentioned above:
@@ -179,8 +174,7 @@ mentioned above:
 ```
 
 
-6. Populate the Database
-========================
+# 6. Populate the Database
 
 Enter the Project Gutenberg catalog data into the Gutendex database. This takes a long time (several
 minutes on my machine):
@@ -199,8 +193,7 @@ updated data from Project Gutenberg. I recommend that you schedule this command 
 server daily – for example, using `cron` on Unix-like machines – to keep your database up-to-date.
 
 
-7. Collect Static Files
-=======================
+# 7. Collect Static Files
 
 To show styled HTML pages (i.e. the home page and error pages), you must put the necessary
 stylesheets into a static-file directory:
@@ -210,8 +203,7 @@ stylesheets into a static-file directory:
 ```
 
 
-8. Run the Server
-=================
+# 8. Run the Server
 
 Now you can serve your Django project. On your local machine, you can run do this with the following
 command for development and testing purposes:
