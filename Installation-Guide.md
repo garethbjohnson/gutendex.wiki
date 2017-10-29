@@ -1,23 +1,37 @@
+This guide is for any modern, UNIX-based system such as Linux or macOS. However, it should work best with Ubuntu 16.04, because this guide has more specific instructions for that OS.
+
+I recommend running it on a fresh [Digital Ocean](https://m.do.co/c/887ea2c1254e) Droplet, because that is what I use to test this guide and host [`gutendex.com`](http://gutendex.com). If you do this, you should run connect to your Droplet via SSH and run `apt update` before continuing.
+
+Additionally, I recommend using [Mailgun](https://mailgun.com) for the email requirements of this guide.
+
+
 # 1. Install Prerequisites
 
-To install Gutendex, you must first install the following:
-* Python 3.5
-* Postgres 9.5
+You must have these installed:
+* Python 3.5 with `pip`
+  * (On Ubuntu 16, you can do install these with the shell command `apt install python3-pip && pip3 install --upgrade pip`.)
+* Postgres 9.5 with support for `psychopg2`
+  * (On Ubuntu 16: `apt install postgresql postgresql-server-dev-9.5`)
 
 
 # 2. Make the Database
 
-Make the Gutendex database using the following command as the necessary user for Postgres
-(typically, this is `postgres`):
+Switch to the user for Postgres. Typically, this shell command will work:
+
+```
+su postgres
+```
+
+Next, make the Gutendex database:
 
 ```
 createdb gutendex
 ```
 
-(You can replace `gutendex` above with whatever name you want, as long as you update the
-`DATABASE_NAME` environment variable accordingly, as described below.)
+(You can replace `gutendex` above with something else if you update the
+`DATABASE_NAME` environment variable accordingly, described below.)
 
-Make a Postgres user for the database, and *remember the password that you enter*:
+Make a Postgres user for the database, and ***remember the password that you enter***:
 
 ```
 createuser -P gutendex
@@ -32,7 +46,7 @@ Now, open Postgres on the command line with
 psql
 ```
 
-and enter the following SQL:
+and enter this SQL:
 
 ```
 GRANT ALL PRIVILEGES ON DATABASE gutendex TO gutendex;
@@ -42,6 +56,8 @@ GRANT ALL PRIVILEGES ON DATABASE gutendex TO gutendex;
 respectively.)
 
 Exit Postgres by pressing `ctrl+d` on your keyboard.
+
+Switch back to the root user by pressing `ctrl+d` again.
 
 
 # 3. Install Python Packages
@@ -124,20 +140,19 @@ that you set this to `false` before serving Gutendex on a public address.**
 `EMAIL_HOST`
 ------------
 This is the address of the [SMTP](https://en.wikipedia.org/wiki/Simple_Mail_Transfer_Protocol)
-server that Gutendex will try to use when sending email. I recommend using
-[Mailgun](https://www.mailgun.com).
+server that Gutendex will try to use when sending email. (For Mailgun, this is `smtp.mailgun.org`.)
 
 `EMAIL_HOST_ADDRESS`
 --------------------
-This is the email address where Gutendex email will appear to come from.
+This is the email address where Gutendex email will appear to come from. (For Mailgun, this can probably be any email address.)
 
 `EMAIL_HOST_PASSWORD`
 ---------------------
-This is the password for the the below `EMAIL_HOST_USER`.
+This is the password for the the below `EMAIL_HOST_USER`. (For Mailgun, this is the 'Default Password' value in your Domain Information.)
 
 `EMAIL_HOST_USER`
 -----------------
-This is the user name that Gutendex will use to send email from the SMTP server in `EMAIL_HOST`.
+This is the user name that Gutendex will use to send email from the SMTP server in `EMAIL_HOST`. (For Mailgun, this is the 'Default SMTP Login' value in your Domain Information.)
 
 `MANAGER_EMAILS`
 ----------------
@@ -166,7 +181,9 @@ stored.
 
 # 5. Migrate the Database
 
-Next, set up the database for storing the catalog data. Run this in the virtual environment
+`cd` to the root directory of the project.
+
+Set up the database for storing the catalog data. Run this in the virtual environment
 mentioned above:
 
 ```
