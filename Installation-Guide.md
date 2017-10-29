@@ -10,7 +10,7 @@ Additionally, I recommend using [Mailgun](https://mailgun.com) for the email req
 You must have these installed:
 * Python 3.5 with `pip`
   * (On Ubuntu 16, you can do install these with the shell command `apt install python3-pip && pip3 install --upgrade pip`.)
-* Postgres 9.5 with support for `psychopg2`
+* Postgres 9.5 with support for `psycopg2`
   * (On Ubuntu 16: `apt install postgresql postgresql-server-dev-9.5`)
 
 
