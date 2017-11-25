@@ -1,6 +1,6 @@
 This guide is for any modern, UNIX-based system such as Linux or macOS. However, it should work best with Ubuntu 16.04, because this guide has more specific instructions for that OS.
 
-I recommend running it on a fresh [Digital Ocean](https://m.do.co/c/887ea2c1254e) Droplet, because that is what I use to test this guide and host [`gutendex.com`](http://gutendex.com). If you do this, you should run connect to your Droplet via SSH and run `apt update` before continuing.
+I recommend running it on a fresh [Digital Ocean](https://m.do.co/c/887ea2c1254e) Droplet, because that is what I use to test this guide and host [`gutendex.com`](http://gutendex.com). If you do this, you should connect to your Droplet via SSH and run `apt update` before continuing.
 
 Additionally, I recommend using [Mailgun](https://mailgun.com) for the email requirements of this guide.
 
