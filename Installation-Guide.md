@@ -1,17 +1,13 @@
-This guide is for any modern, UNIX-based system such as Linux or macOS. However, it should work best with Ubuntu 16.04, because this guide has more specific instructions for that OS.
-
-I recommend running it on a fresh [Digital Ocean](https://m.do.co/c/887ea2c1254e) Droplet, because that is what I use to test this guide and host [`gutendex.com`](http://gutendex.com). If you do this, you should connect to your Droplet via SSH and run `apt update` before continuing.
-
-Additionally, I recommend using [Mailgun](https://mailgun.com) for the email requirements of this guide.
+This guide is for modern, UNIX-based systems such as Linux and macOS. (I recommend Ubuntu 16.04.)
 
 
 # 1. Install Prerequisites
 
 You must have these installed:
-* Python 3.5 with `pip`
-  * (On Ubuntu 16, you can do install these with the shell command `apt install python3-pip && pip3 install --upgrade pip`.)
-* Postgres 9.5 with support for `psycopg2`
-  * (On Ubuntu 16: `apt install postgresql postgresql-server-dev-9.5`)
+* Python 3.5+ with `pip`
+  * (Ubuntu 16: `apt install python3-pip && pip3 install --upgrade pip`)
+* Postgres 9.5+ with support for `psycopg2`
+  * (Ubuntu 16: `apt install postgresql postgresql-server-dev-9.5`)
 
 
 # 2. Make the Database
@@ -88,6 +84,8 @@ A number of environment variables are used by Gutendex, and they are listed in
 I recommend that you copy this file to a new file called `.env` and edit the values after the `=`
 sign on each line with the proper data. The Django project will automatically read this file when
 the server starts.
+
+Some of the variables require a way to send email. I recommend [Mailgun](https://mailgun.com).
 
 Descriptions of each required variable are below.
 
