@@ -66,7 +66,7 @@ root user in the Gutendex root directory like this:
 
 ```
 pip install virtualenv
-virtualenv venv
+virtualenv -p python3 venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
