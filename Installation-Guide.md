@@ -4,7 +4,7 @@ This guide is for modern, UNIX-based systems such as Linux and macOS. (I recomme
 # 1. Install Prerequisites
 
 You must have these installed:
-* Python 3.5+ with `pip`
+* Python 3.6+ with `pip`
   * (Ubuntu 16: `apt install python3-pip && pip3 install --upgrade pip`)
 * Postgres 9.5+ with support for `psycopg2`
   * (Ubuntu 16: `apt install postgresql postgresql-server-dev-9.5`)
