@@ -1,13 +1,13 @@
-This guide is for modern, UNIX-based systems such as Linux and macOS. (I recommend Ubuntu 16.04.)
+This guide is for modern, UNIX-based systems such as Linux and macOS. (I recommend Ubuntu 22.04.)
 
 
 # 1. Install Prerequisites
 
 You must have these installed:
-* Python 3.6+ with `pip`
-  * (Ubuntu 16: `apt install python3-pip && pip3 install --upgrade pip`)
+* Python 3.8+ with `pip`
+  * (Ubuntu 22: `apt install python3-pip && pip3 install --upgrade pip`)
 * Postgres 9.5+ with support for `psycopg2`
-  * (Ubuntu 16: `apt install postgresql postgresql-server-dev-9.5`)
+  * (Ubuntu 22: `apt install postgresql postgresql-server-dev`)
 
 
 # 2. Make the Database
@@ -231,7 +231,7 @@ Serving Publicly
 ----------------
 
 In a production environment, I recommend using the [Apache v2 HTTP Server](http://httpd.apache.org)
-instead. You can install this on Ubuntu 16 for use with Django with the following command:
+instead. You can install this on Ubuntu 22 for use with Django with the following command:
 
 ```
 apt install apache2 libapache2-mod-wsgi-py3
