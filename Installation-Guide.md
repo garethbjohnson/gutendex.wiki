@@ -7,7 +7,7 @@ You must have these installed:
 * Python 3.8+ with `pip`
   * (Ubuntu 22: `apt install python3-pip && pip3 install --upgrade pip`)
 * Postgres 9.5+ with support for `psycopg2`
-  * (Ubuntu 22: `apt install postgresql postgresql-server-dev`)
+  * (Ubuntu 22: `apt install postgresql`)
 
 
 # 2. Make the Database
