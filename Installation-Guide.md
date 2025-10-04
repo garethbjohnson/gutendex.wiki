@@ -1,18 +1,18 @@
-This guide is for modern, UNIX-based systems such as Linux and macOS. (I recommend Ubuntu 22.04.)
+This guide is for modern, UNIX-based systems such as Linux and macOS. (I recommend Ubuntu 24.04.)
 
 
 # 1. Install Prerequisites
 
 You must have these installed:
-* Python 3.8+ with `pip`
-  * (Ubuntu 22: `apt install python3-pip && pip3 install --upgrade pip`)
-* Postgres 9.5+ with support for `psycopg2`
-  * (Ubuntu 22: `apt install postgresql`)
+* Python 3.12+ with `pip` and package `venv`
+  * (Ubuntu 24: `apt install python3-pip && apt install python3-venv`)
+* Postgres 16+ with support for `psycopg2`
+  * (Ubuntu 24: `apt install postgresql`)
 
 
 # 2. Make the Database
 
-Switch to the user for Postgres. Typically, this shell command will work:
+Switch to the user for Postgres, if necessary. In some cases, such as macOS with Postgres.app, this could be your default user. In other cases, this shell command might work:
 
 ```
 su postgres
@@ -42,11 +42,17 @@ Now, open Postgres on the command line with
 psql
 ```
 
-and enter these commands:
+and enter these commands separately:
 
 ```
 GRANT ALL PRIVILEGES ON DATABASE gutendex TO gutendex;
+```
+
+```
 \c gutendex;
+```
+
+```
 GRANT ALL ON SCHEMA public TO gutendex;
 ```
 
@@ -67,7 +73,7 @@ environment created with [`venv`](https://docs.python.org/3/library/venv.html). 
 root user in the Gutendex root directory like this:
 
 ```
-python -m venv venv
+python3 -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
@@ -232,7 +238,7 @@ Serving Publicly
 ----------------
 
 In a production environment, I recommend using the [Apache v2 HTTP Server](http://httpd.apache.org)
-instead. You can install this on Ubuntu 22 for use with Django with the following command:
+instead. You can install this on Ubuntu 24 for use with Django with the following command:
 
 ```
 apt install apache2 libapache2-mod-wsgi-py3
@@ -272,7 +278,9 @@ and adding the following lines before the line containing `</VirtualHost>`, but 
 	WSGIScriptAlias / /path/to/gutendex/gutendex/wsgi.py
 ```
 
-You also need to give Apache's web server user permission to access the Gutendex files. You can do
+If you want to serve the website at a particular domain name or via HTTPS, additional configuration is required.
+
+In any case, you also need to give Apache's web server user permission to access the Gutendex files. You can do
 this with the following command, again replacing `/path/to/gutendex` to the Gutendex path on your
 server:
 
