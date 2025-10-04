@@ -42,10 +42,12 @@ Now, open Postgres on the command line with
 psql
 ```
 
-and enter this SQL:
+and enter these commands:
 
 ```
 GRANT ALL PRIVILEGES ON DATABASE gutendex TO gutendex;
+\c gutendex;
+GRANT ALL ON SCHEMA public TO gutendex;
 ```
 
 (If you entered your own database and/or user name earlier, replace `gutendex` above with them,
