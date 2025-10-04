@@ -61,12 +61,11 @@ Switch back to the root user by pressing `ctrl+d` again.
 Python packages required by Gutendex are listed with their version numbers in `requirements.txt`.
 
 I recommend that you install these with [pip](https://pip.pypa.io/en/stable/) in a virtual
-environment created with [Virtualenv](https://virtualenv.pypa.io/en/stable/). You can do this as the
+environment created with [`venv`](https://docs.python.org/3/library/venv.html). You can do this as the
 root user in the Gutendex root directory like this:
 
 ```
-pip install virtualenv
-virtualenv -p python3 venv
+python -m venv venv
 source venv/bin/activate
 pip install -r requirements.txt
 ```
